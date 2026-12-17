@@ -1,0 +1,16 @@
+<!--
+    strings.xml
+    ============================================================
+    WHAT: Text resources. app_name is the name under the app icon.
+          "tabs" is the list of tab names, read in MainActivity with
+          getResources().getStringArray(R.array.tabs)
+-->
+<resources>
+    <string name="app_name">Budget Tracker</string>
+
+    <string-array name="tabs">
+        <item>Expenses</item>
+        <item>Map</item>
+        <item>Summary</item>
+    </string-array>
+</resources>

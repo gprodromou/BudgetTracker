@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    layout-land/fragment_expenses.xml
+    ============================================================
+    WHAT: the Expenses tab when the phone is turned SIDEWAYS (landscape).
+          Android picks this file by itself, because it is in the layout-land folder.
+          In landscape the screen is too short for the card AND the list one under
+          the other, so here they sit side by side:
+            left  = month bar + total card + budget button (in a ScrollView)
+            right = the list (scrolls by itself)
+    SAME ids as layout/fragment_expenses.xml, so ExpensesFragment.java needs no change.
+    JAVA: ExpensesFragment.java
+    CHECKLIST: Linear (horizontal + vertical) with margins, ScrollView
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- two columns next to each other -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp">
+
+        <!-- LEFT column: scrolls up and down if it doesn't fit -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <!-- ‹ December 2026 › -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <Button
+                        android:id="@+id/buttonPrevMonth"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="‹"
+                        android:textSize="24sp"
+                        android:textColor="@color/ink" />
+
+                    <!-- width 0dp + weight 1: the month name takes the middle, arrows stay at the edges -->
+                    <TextView
+                        android:id="@+id/textMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="December 2026"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ink" />
+
+                    <Button
+                        android:id="@+id/buttonNextMonth"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textSize="24sp"
+                        android:textColor="@color/ink" />
+                </LinearLayout>
+
+                <!-- HERO card: black, big amber amount, compared with last month -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@color/bar"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <!-- "Spent in December" -->
+                        <TextView
+                            android:id="@+id/textMonthLabel"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Spent in December"
+                            android:textSize="14sp"
+                            android:textColor="@color/hero_sub" />
+
+                        <!-- "€25.50" -->
+                        <TextView
+                            android:id="@+id/textMonthTotal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="€0.00"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/amber" />
+
+                        <!-- "€5.00 more than November" -->
+                        <TextView
+                            android:id="@+id/textMonthCompare"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Same as November"
+                            android:textSize="14sp"
+                            android:textColor="@color/hero_sub" />
+
+                        <!-- BONUS budget: a thin bar + "€25.50 of €300.00 · €274.50 left".
+                             gone = hidden AND takes no space; Java shows it only
+                             when this month has a budget (Add budget button). -->
+                        <ProgressBar
+                            android:id="@+id/barBudget"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="8dp"
+                            android:layout_marginTop="14dp"
+                            android:max="100"
+                            android:progress="0"
+                            android:visibility="gone"
+                            android:progressTint="@color/amber"
+                            android:progressBackgroundTint="#33FFFFFF" />
+
+                        <TextView
+                            android:id="@+id/textBudget"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:visibility="gone"
+                            android:text="€0.00 of €300.00 · €300.00 left"
+                            android:textSize="14sp"
+                            android:textColor="@color/hero_sub" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- "Expenses" on the left, budget button on the right -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Expenses"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/grey_text" />
+
+                    <!-- BONUS: "Set budget" or "Edit budget", opens the pop-up -->
+                    <Button
+                        android:id="@+id/buttonBudget"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Add budget"
+                        android:textColor="@color/ink"
+                        app:strokeColor="@color/ink" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- RIGHT column: the list -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical">
+
+            <!-- the list: each row is row_expense.xml -->
+            <ListView
+                android:id="@+id/listExpenses"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:paddingBottom="88dp"
+                android:clipToPadding="false" />
+            <!-- paddingBottom 88dp: space at the end so the + button never hides the last row -->
+
+            <!-- shown instead of the list when the month is empty -->
+            <TextView
+                android:id="@+id/textEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:visibility="gone"
+                android:text="No expenses this month.\nTap + to add one."
+                android:textSize="16sp"
+                android:textColor="@color/grey_text" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- the FAB: floats bottom|end (bottom right corner) and opens the Add form -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:src="@android:drawable/ic_input_add"
+        android:contentDescription="Add expense"
+        app:backgroundTint="@color/amber"
+        app:tint="@color/on_amber" />
+
+</FrameLayout>

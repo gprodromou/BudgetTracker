@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ic_launcher_foreground.xml
+    ============================================================
+    WHAT: The FRONT layer of the app icon: a € sign inside a small
+          donut chart (same idea as the Summary tab). Sunny colours.
+    HOW:  108 x 108 canvas. Android crops the icon to a circle or a
+          rounded square, so everything stays inside the middle 66.
+    NOTE: Real hex colours, not @color/ink, because ink turns light
+          in dark mode and the icon must not change.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- donut ring: the big dark part -->
+    <path
+        android:pathData="M57.17,28.19 A26,26 0 1,1 28.67,59.85"
+        android:strokeColor="#1B1F24"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- donut ring: the small white slice -->
+    <path
+        android:pathData="M28.0,53.55 A26,26 0 0,1 50.83,28.19"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- the C of the € sign -->
+    <path
+        android:pathData="M66.36,44.04 A13,13 0 1,0 66.36,63.96"
+        android:strokeColor="#1B1F24"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- the two lines of the € -->
+    <path
+        android:pathData="M41,50.5 L59,50.5 M41,57.5 L59,57.5"
+        android:strokeColor="#1B1F24"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+</vector>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_main.xml
+    ============================================================
+    WHAT: The top bar menu of MainActivity.
+    JAVA: MainActivity.onCreateOptionsMenu / onOptionsItemSelected
+    showAsAction="always" = icon in the bar, "never" = inside the ⋮ menu.
+    CHECKLIST: Menu with showAsAction never + always
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- always: shown as an icon in the top bar -->
+    <item
+        android:id="@+id/menuExport"
+        android:title="Export"
+        android:icon="@android:drawable/ic_menu_share"
+        app:showAsAction="always" />
+
+    <!-- never: hidden inside the ⋮ menu -->
+    <!-- Portability: save a real .csv file, and read one back in -->
+    <item
+        android:id="@+id/menuSaveCsv"
+        android:title="Save CSV file"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuImportCsv"
+        android:title="Import CSV"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuAbout"
+        android:title="About"
+        app:showAsAction="never" />
+
+    <!-- deletes only the month shown on the tabs -->
+    <item
+        android:id="@+id/menuClearMonth"
+        android:title="Clear this month"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuClearAll"
+        android:title="Clear all"
+        app:showAsAction="never" />
+
+</menu>

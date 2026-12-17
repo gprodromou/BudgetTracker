@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_main.xml
+    ============================================================
+    WHAT: The main screen: the tab bar on top, and under it the
+          swipeable area where the 3 tabs (fragments) appear.
+    JAVA: MainActivity.java (TabsAdapter fills the tabs)
+    CHECKLIST: Tabbed Activity, Linear vertical
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+    <!-- fitsSystemWindows: keep the content below the status bar (clock/battery) -->
+
+    <!-- the row of tab names: black, like the top bar -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bar"
+        app:tabIndicatorColor="@color/amber"
+        app:tabIndicatorHeight="3dp"
+        app:tabIndicatorFullWidth="false"
+        app:tabTextColor="@color/ink_soft"
+        app:tabSelectedTextColor="@color/white"
+        app:tabRippleColor="@color/ink_soft" />
+
+    <!-- the swipeable area that shows one fragment at a time.
+         height 0dp + weight 1 = "take ALL the space left under the tabs" -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

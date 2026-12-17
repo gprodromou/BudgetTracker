@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    colors.xml
+    ============================================================
+    WHAT: Every colour of the app in ONE place (Sunny palette).
+          Layouts use them as @color/name and Java as R.color.name,
+          so changing one line here recolours the whole app.
+      DARK MODE: values-night/colors.xml has the SAME names with dark
+      values. Android picks that file by itself when the phone is in
+      dark mode, so no Java code is needed.
+-->
+<resources>
+    <!-- Sunny palette for the whole UI of the screens -->
+    <color name="ink">#1B1F24</color>          <!-- main text (turns light in dark mode) -->
+    <color name="bar">#1B1F24</color>          <!-- top bar, tabs, hero cards (always dark) -->
+    <color name="on_amber">#1B1F24</color>     <!-- text/icons ON amber buttons (always dark) -->
+    <color name="ink_soft">#9AA3AD</color>     <!-- tab names that are not selected -->
+    <color name="amber">#F5A623</color>        <!-- + button, highlights -->
+    <color name="paper">#FFFFFF</color>        <!-- background + cards -->
+    <color name="page">#F6F7F9</color>         <!-- light grey page behind cards -->
+    <color name="card_line">#E6E8EB</color>    <!-- thin border of the cards -->
+    <color name="grey_text">#5D6670</color>    <!-- small labels -->
+    <color name="hero_sub">#B3FFFFFF</color>   <!-- soft white text on the black cards -->
+    <color name="grey_track">#ECEEF0</color>   <!-- empty part of the Summary bars -->
+    <color name="danger">#D64545</color>       <!-- Delete button -->
+
+    <!-- essential vs non-essential (Summary) -->
+    <color name="essential">#27AE60</color>      <!-- green: needed -->
+    <color name="non_essential">#EB5757</color>  <!-- red: could skip -->
+
+    <!-- one colour per category -->
+    <color name="category_food">#F2994A</color>
+    <color name="category_transport">#2F80ED</color>
+    <color name="category_fun">#E0457B</color>
+    <color name="category_uni">#8E5BD9</color>
+    <color name="category_other">#16A085</color>   <!-- teal: anything else -->
+
+    <color name="white">#FFFFFFFF</color>
+</resources>

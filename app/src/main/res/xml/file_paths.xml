@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  file_paths.xml
+  WHAT: tells FileProvider which folder it may share with other apps.
+        Only the app's cache folder, where Export writes my_expenses.csv.
+  USED BY: the <provider> in AndroidManifest.xml, MainActivity.exportCsv()
+-->
+<paths>
+    <cache-path
+        name="csv"
+        path="." />
+</paths>

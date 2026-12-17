@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_circle.xml
+    ============================================================
+    WHAT: A plain circle, drawn behind the category icons.
+          Java tints it with the category colour (orange Food, blue Transport...).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/white" />
+</shape>

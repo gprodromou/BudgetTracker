@@ -1,0 +1,24 @@
+# Android Studio / Gradle build output
+build/
+/app/build/
+.gradle/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE settings (personal to each computer)
+.idea/
+*.iml
+
+# Local settings and secrets (SDK path, Google Maps API key)
+local.properties
+
+# Built apps and signing keys
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# macOS
+.DS_Store

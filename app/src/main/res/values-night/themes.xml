@@ -1,0 +1,44 @@
+<!--
+    themes.xml (night)
+    ============================================================
+    SAME as values/themes.xml on purpose: one theme for both modes.
+    Only the COLOURS change, from values-night/colors.xml.
+    WHAT: The app theme (set in the manifest): Sunny colours,
+          black top bar with white title/icons, black status bar.
+          Parent DayNight = follows the phone's light / dark setting.
+          The dark colours themselves are in values-night/colors.xml.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- DayNight: light on a light phone, dark on a dark phone -->
+    <style name="Base.Theme.BudgetTracker" parent="Theme.Material3.DayNight">
+        <!-- Sunny colours -->
+        <item name="colorPrimary">@color/ink</item>
+        <item name="colorOnPrimary">@color/paper</item>
+        <item name="colorSecondary">@color/amber</item>
+        <item name="colorOnSecondary">@color/on_amber</item>
+        <item name="android:windowBackground">@color/paper</item>
+
+        <!-- black top bar with white title and white icons (share, ⋮, ←) -->
+        <item name="actionBarStyle">@style/Widget.BudgetTracker.ActionBar</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.BudgetTracker.ActionBar</item>
+        <!-- white clock/battery icons, because the bar behind them is black -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/bar</item>
+    </style>
+
+    <style name="Widget.BudgetTracker.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">@color/bar</item>
+        <item name="titleTextStyle">@style/TextAppearance.BudgetTracker.ActionBarTitle</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="TextAppearance.BudgetTracker.ActionBarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="ThemeOverlay.BudgetTracker.ActionBar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+
+    <style name="Theme.BudgetTracker" parent="Base.Theme.BudgetTracker" />
+</resources>

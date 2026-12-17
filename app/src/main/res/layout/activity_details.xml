@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_details.xml
+    ============================================================
+    WHAT: Details screen of ONE expense: big round category icon,
+          "€3.50 Coffee", a card with all the info, and Edit / Delete.
+    JAVA: DetailsActivity.java (gets the expense with KEY_INDEX)
+    NOTE: The ScrollView takes fitsSystemWindows, so the 20dp padding inside is kept.
+    CHECKLIST: ConstraintLayout with constraints, ImageView, TextViews
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page"
+    android:fitsSystemWindows="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp">
+
+        <!-- big round category icon, top-left -->
+        <ImageView
+            android:id="@+id/imageCategory"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_circle"
+            android:padding="18dp"
+            android:src="@drawable/ic_food"
+            android:contentDescription="Category icon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- "€3.50 Coffee", to the right of the icon, centred on it -->
+        <TextView
+            android:id="@+id/textDetailTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="€0.00 Note"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink"
+            app:layout_constraintStart_toEndOf="@id/imageCategory"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/imageCategory"
+            app:layout_constraintBottom_toBottomOf="@id/imageCategory" />
+
+        <!-- white rounded card with all the info lines, under the icon -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardInfo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/paper"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/card_line"
+            app:strokeWidth="1dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imageCategory">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textDetailDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Date: 05/11/2026"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink" />
+
+                <TextView
+                    android:id="@+id/textDetailCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Category: Food"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink" />
+
+                <TextView
+                    android:id="@+id/textDetailPayment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Paid with: Card"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink" />
+
+                <TextView
+                    android:id="@+id/textDetailEssential"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Essential: no"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink" />
+
+                <TextView
+                    android:id="@+id/textDetailRepeats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Repeats: no"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink" />
+
+                <TextView
+                    android:id="@+id/textDetailPlace"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Place: not set"
+                    android:textSize="16sp"
+                    android:textColor="@color/ink" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Edit and Delete side by side, under the card.
+         Each says "my neighbour is the other button" (a chain), with width 0dp,
+         so the two share the row 50 / 50. -->
+        <Button
+            android:id="@+id/buttonEdit"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="8dp"
+            android:text="Edit"
+            android:textSize="16sp"
+            android:textColor="@color/ink"
+            app:strokeColor="@color/ink"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/buttonDelete"
+            app:layout_constraintTop_toBottomOf="@id/cardInfo" />
+
+        <Button
+            android:id="@+id/buttonDelete"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="8dp"
+            android:text="Delete"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/danger"
+            app:layout_constraintStart_toEndOf="@id/buttonEdit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/buttonEdit" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

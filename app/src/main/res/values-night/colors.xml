@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    colors.xml (night)
+    ============================================================
+    WHAT: DARK MODE colours. Same names as values/colors.xml, but dark
+          backgrounds and light text. Android uses this file instead
+          when the phone is in dark mode (Settings > Display > Dark theme).
+          Colours NOT listed here (amber, categories, white...) are taken
+          from values/colors.xml, so they look the same in both modes.
+-->
+<resources>
+    <color name="ink">#ECEEF1</color>          <!-- main text: now light -->
+    <color name="bar">#2B3038</color>          <!-- top bar, tabs, hero cards: soft grey, lighter than the page -->
+    <color name="paper">#15181C</color>        <!-- background + cards: very dark grey -->
+    <color name="page">#0F1114</color>         <!-- page behind the form / details cards -->
+    <color name="card_line">#2C3138</color>    <!-- thin card border -->
+    <color name="grey_text">#A0A8B2</color>    <!-- small labels: lighter grey -->
+    <color name="grey_track">#2C3138</color>   <!-- empty part of the bars + empty donut -->
+</resources>

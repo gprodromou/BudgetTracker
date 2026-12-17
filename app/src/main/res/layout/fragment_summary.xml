@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_summary.xml
+    ============================================================
+    WHAT: Summary tab (3rd tab), from top to bottom:
+          month bar ‹ › , black total card, BONUS donut chart + legend,
+          one row + coloured bar per category, essential vs non-essential.
+    JAVA: SummaryFragment.java (fills every number, % and bar)
+    NOTE: everything is inside a ScrollView because it is taller than the screen.
+    CHECKLIST: Tabbed Activity (tab content), TextViews, Linear vertical
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ‹ December 2026 › : same month bar as the Expenses tab -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/buttonSummaryPrev"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="‹"
+                android:textSize="24sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textSummaryBarMonth"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="December 2026"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+
+            <Button
+                android:id="@+id/buttonSummaryNext"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="›"
+                android:textSize="24sp"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <!-- HERO card: black, month name + big amber total -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="@color/bar"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- e.g. "December 2026" -->
+                <TextView
+                    android:id="@+id/textSummaryMonth"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="December 2026"
+                    android:textSize="14sp"
+                    android:textColor="@color/hero_sub" />
+
+                <!-- e.g. "€25.50" -->
+                <TextView
+                    android:id="@+id/textSummaryTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="€0.00"
+                    android:textSize="36sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/amber" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- BONUS: real chart (MPAndroidChart): a donut / pie, one coloured slice per category -->
+        <TextView
+            android:id="@+id/textChartTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Chart"
+            android:textStyle="bold"
+            android:textColor="@color/grey_text" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardChart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardBackgroundColor="@color/paper"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/card_line"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <!-- a view from the MPAndroidChart library (full class name, like the Material ones) -->
+                <com.github.mikephil.charting.charts.PieChart
+                    android:id="@+id/chartCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="260dp" />
+
+                <!-- our own legend: centered row of coloured dots + names -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:text="● Food"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/category_food" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:text="● Transport"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/category_transport" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:text="● Fun"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/category_fun" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:text="● Uni"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/category_uni" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="● Other"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/category_other" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="By category"
+            android:textStyle="bold"
+            android:textColor="@color/grey_text" />
+
+        <!-- Food: "Food · €0.00" on the left, "0%" on the right, then the bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textFood"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Food · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textFoodPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <!-- ProgressBar used as a bar chart: horizontal style, max 100,
+             Java sets progress = the %; progressTint = the category colour -->
+        <ProgressBar
+            android:id="@+id/barFood"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/category_food"
+            android:progressBackgroundTint="@color/grey_track" />
+
+        <!-- Transport: "Transport · €0.00" on the left, "0%" on the right, then the bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textTransport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Transport · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textTransportPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/barTransport"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/category_transport"
+            android:progressBackgroundTint="@color/grey_track" />
+
+        <!-- Fun: "Fun · €0.00" on the left, "0%" on the right, then the bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textFun"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Fun · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textFunPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/barFun"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/category_fun"
+            android:progressBackgroundTint="@color/grey_track" />
+
+        <!-- Uni: "Uni · €0.00" on the left, "0%" on the right, then the bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textUni"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Uni · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textUniPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/barUni"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/category_uni"
+            android:progressBackgroundTint="@color/grey_track" />
+
+        <!-- Other: "Other · €0.00" on the left, "0%" on the right, then the bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textOther"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Other · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textOtherPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/barOther"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/category_other"
+            android:progressBackgroundTint="@color/grey_track" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:text="Essential vs non-essential"
+            android:textStyle="bold"
+            android:textColor="@color/grey_text" />
+
+        <!-- Essential: green bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textEssential"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Essential · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textEssentialPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/barEssential"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/essential"
+            android:progressBackgroundTint="@color/grey_track" />
+
+        <!-- Non-essential: red bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textNonEssential"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Non-essential · €0.00"
+                android:textSize="16sp"
+                android:textColor="@color/ink" />
+
+            <TextView
+                android:id="@+id/textNonEssentialPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/ink" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/barNonEssential"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/non_essential"
+            android:progressBackgroundTint="@color/grey_track" />
+
+    </LinearLayout>
+</ScrollView>

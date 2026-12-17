@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_about.xml
+    ============================================================
+    WHAT: About screen (from ⋮ > About): how to use the app,
+          credits, and a WebView with our own "Student money tips" page.
+    JAVA: AboutActivity.java (loads the page into webAbout)
+    NOTE: Only the Wikipedia link in the tips needs the INTERNET permission.
+    CHECKLIST: WebView with ScrollView, TextViews
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/textAboutTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Student Budget Tracker"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/textAboutHow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap + to add an expense (you can pin where you spent it on the map). Use ‹ › to change month. Tap a row to see, edit or delete it. The Map tab shows your pins and the Summary tab shows where your money went. Set a budget for each month with Add budget. The share icon exports everything as CSV."
+            android:textSize="16sp"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Credits"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <!-- design inspiration + chart library: ideas and libraries are credited, no code was copied -->
+        <TextView
+            android:id="@+id/textAboutCredits"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Card, chart and category-bar ideas inspired by MyEksoda by tsaklidis (github.com/tsaklidis/MyEksoda, GPL-3.0). Rewritten from scratch in Java with XML layouts; no code reused.\n\nCharts drawn with MPAndroidChart by Philipp Jahoda (github.com/PhilJay/MPAndroidChart, Apache 2.0)."
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- wrap_content: the WebView grows to fit our short tips page,
+             and the ScrollView scrolls the whole screen -->
+        <WebView
+            android:id="@+id/webAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+</ScrollView>

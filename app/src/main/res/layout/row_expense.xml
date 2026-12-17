@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    row_expense.xml
+    ============================================================
+    WHAT: ONE row of the Expenses list. ExpenseAdapter uses this file
+          again and again, once for every expense of the month.
+          [icon]  Coffee                 €3.50
+                  06/12 · Food · Card
+    JAVA: ExpenseAdapter.java (sets icon, colour and texts)
+    HOW CONSTRAINTS WORK: each view says what its edges are tied to,
+          e.g. Start_toEndOf="@id/imageRowIcon" = "start right after the icon".
+    CHECKLIST: ConstraintLayout with constraints, ImageView
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <!-- round category icon on the left -->
+    <ImageView
+        android:id="@+id/imageRowIcon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_circle"
+        android:padding="10dp"
+        android:src="@drawable/ic_food"
+        android:contentDescription="Category"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- amount on the right -->
+    <TextView
+        android:id="@+id/textRowAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="€3.50"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- note in the middle, between the icon and the amount.
+         width 0dp in a ConstraintLayout = "stretch between my two constraints";
+         maxLines 1 + ellipsize end: a long note becomes "Groceries at Lid..." -->
+    <TextView
+        android:id="@+id/textRowNote"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:text="Coffee"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/ink"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintStart_toEndOf="@id/imageRowIcon"
+        app:layout_constraintEnd_toStartOf="@id/textRowAmount"
+        app:layout_constraintTop_toTopOf="@id/imageRowIcon" />
+
+    <!-- small grey line under the note: "06/12 · Food · Card" -->
+    <TextView
+        android:id="@+id/textRowSub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="06/12 · Food · Card"
+        android:textSize="13sp"
+        android:textColor="@color/grey_text"
+        app:layout_constraintStart_toStartOf="@id/textRowNote"
+        app:layout_constraintEnd_toEndOf="@id/textRowNote"
+        app:layout_constraintTop_toBottomOf="@id/textRowNote" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
